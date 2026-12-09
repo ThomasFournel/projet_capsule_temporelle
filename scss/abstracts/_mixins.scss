@@ -1,0 +1,23 @@
+@mixin media-TV {
+    @media (min-width : 1221px) {
+        @content
+    }
+};
+
+@mixin media-PC {
+    @media (min-width : 993px) {
+        @content
+    }
+};
+
+@mixin media-tablet {
+    @media (min-width : 769px) {
+        @content
+    }
+};
+
+@mixin media-phone-landscape {
+    @media (min-width : 577px) {
+        @content
+    }
+};

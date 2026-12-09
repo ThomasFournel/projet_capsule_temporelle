@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "dev": "sass --watch scss:src/assets/css"
+  },
+  "devDependencies": {
+    "sass": "^1.109.0"
+  }
+}
