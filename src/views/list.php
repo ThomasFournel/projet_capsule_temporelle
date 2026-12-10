@@ -1,12 +1,18 @@
 <?php ob_start() ?>
 
+<a class="home-button" href="/">Acceuil</a>
+
 <div class="capsules-list">
 	<?php
-		renderTemplate('capsule', [
-			'isOpened' => true,
+	foreach ($capsuleList as $capsuleData) {
+		renderTemplate('floatingCapsule', [
+			'capsule' => $capsuleData
 		]);
+	}
 	?>
 </div>
+
+<script src="assets/js/list.js"></script>
 
 <?php
 renderTemplate('default', [

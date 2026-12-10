@@ -8,7 +8,7 @@
 	<?php if (!empty($css)) { ?>
 		<link rel="stylesheet" href="/assets/css/pages/<?= $css ?>.css">
 	<?php } ?>
-	<title><?= isset($title) ? ' - ' . $title : '' ?>La Capsule temporelle</title>
+	<title><?= isset($title) ? $title . ' - ' : '' ?>La Capsule temporelle</title>
 </head>
 
 <body>

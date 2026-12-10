@@ -1,6 +1,5 @@
 <?php
 
-// $capsule = (new Capsule())->getAll();
-// $theme = new Models\Theme;
+$capsuleList = (new Models\Capsule())->getAll();
 
-renderView('list');
+renderView('list', ["capsuleList" => $capsuleList]);

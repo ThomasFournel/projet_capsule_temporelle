@@ -1,0 +1,23 @@
+@use "../abstracts" as *;
+
+main {
+    width: 95vw;
+    margin: auto;
+}
+
+.closed-capsule-card {
+
+    margin-top: 2rem;
+
+    &__status {
+        text-align: center;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+}
+
+.button {
+    @include button();
+    margin: 1rem auto;
+    display: block;
+}

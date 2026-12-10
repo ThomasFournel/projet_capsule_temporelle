@@ -35,27 +35,14 @@ class Theme extends Database {
         $data = $query->fetch(PDO::FETCH_ASSOC);
         if (!$data) throw new Exception("Thème non trouvé");
 
-        return $this->createFromData($data);
+        return $data;
     }
 
     public function getAll(): array {
         $query = $this->db->prepare("SELECT * FROM theme");
         if (!$query->execute()) throw new Exception("Erreur lors de la récupération des thèmes");
 
-        $themes = [];
-        foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $row) {
-            $themes[] = $this->createFromData($row);
-        }
-
-        return $themes;
-    }
-
-    private function createFromData(array $data): Theme {
-        $theme = new Theme();
-        $theme->id = (int) $data['id_theme'];
-        $theme->name = (string) $data['nom_theme'];
-
-        return $theme;
+        return $query->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function create(): bool {

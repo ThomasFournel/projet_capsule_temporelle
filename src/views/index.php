@@ -2,8 +2,8 @@
 
 <div class="hero">
 	<p class="hero__eyebrow">Un message, une date, une surprise</p>
-	<h1>Et si vous écriviez au futur ?</h1>
-	<p>
+	<h1 class="hero__title" >Et si vous écriviez au futur ?</h1>
+	<p class="hero__text">
 		Créez une capsule temporelle pour quelqu’un que vous aimez.
 		Écrivez votre message, choisissez sa date d’ouverture et scellez-le.
 		Jusqu’à ce jour, son destinataire ne verra que la capsule et le temps
@@ -12,29 +12,27 @@
 </div>
 
 <div class="explain">
-	<h2>Comment ça marche ?</h2>
-	<ol>
-		<li><strong>Écrivez</strong> un titre et votre message.</li>
-		<li><strong>Choisissez</strong> un destinataire et une date d’ouverture.</li>
-		<li><strong>Scellez</strong> la capsule : le message attendra le bon moment.</li>
-	</ol>
+	<h2 class="explain__title">Comment ça marche ?</h2>
+	<p class="explain__item"><strong>Écrivez</strong> un titre et votre message.</p>
+	<p class="explain__item"><strong>Choisissez</strong> un destinataire et une date d’ouverture.</p>
+	<p class="explain__item"><strong>Scellez</strong> la capsule : le message attendra le bon moment.</p>
 </div>
 
 <div class="themes">
-	<h2>Une capsule pour chaque occasion</h2>
-	<p>Un souvenir à partager, un objectif à encourager, une blague à révéler ou un défi à relever.</p>
-	<ul>
+	<h2 class="themes__title">Une capsule pour chaque occasion</h2>
+	<p class="themes__eyebrow">Un souvenir à partager, un objectif à encourager, une blague à révéler ou un défi à relever.</p>
+	<div class="themes__list">
 		<li>Souvenir</li>
 		<li>Objectif</li>
 		<li>Humour</li>
 		<li>Défi</li>
-	</ul>
+	</div>
 </div>
 
 <div class="links">
-	<h2>Le bon moment viendra. Le message est à vous.</h2>
-	<a href="/add">Sceller ma première capsule</a>
-	<a href="/list">Découvrir les capsules</a>
+	<h2 class="links__title">Le bon moment viendra. Le message est à vous.</h2>
+	<a class="links__link" href="/add">Sceller une capsule</a>
+	<a class="links__link" href="/list">Découvrir les capsules</a>
 </div>
 
 <?php

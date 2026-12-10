@@ -55,38 +55,34 @@ class Capsule extends Database {
         $this->destinataire = $destinataire;
     }
 
-    public function setDateCreation(\Datetime $date_creation): void {
-        $this->date_creation = $date_creation;
-    }
-
     public function setDateOuverture(\Datetime $date_ouverture): void {
-        $this->date_ouverture = $date_ouverture;
+        $this->date_ouverture = $date_ouverture->format("Y-m-d");
     }
 
-    public function getById(int $id): Capsule {
-        $query = $this->db->prepare("SELECT * FROM capsule WHERE id = :id");
+    public function getById(int $id) {
+        $query = $this->db->prepare("SELECT `capsule`.*, `theme`.`nom_theme` FROM `capsule` LEFT JOIN `theme` ON `capsule`.`id_theme` = `theme`.`id_theme` WHERE id_capsule = :id");
         $query->bindValue(':id', $id, PDO::PARAM_INT);
 
         if (!$query->execute()) throw new Exception("Erreur lors de connection à la base de données, veuillez réessayer plus tard");
 
         $data = $query->fetch(PDO::FETCH_ASSOC);
         if ($data) {
-            return $this->create_from_data($data);
+            return $data;
         } else {
             throw new Exception("Capsule non trouvée");
         }
     }
 
     public function getAll(): array {
-        $query = $this->db->prepare("SELECT * FROM capsule");
+        $query = $this->db->prepare("SELECT `capsule`.*, `theme`.`nom_theme` FROM `capsule` LEFT JOIN `theme` ON `capsule`.`id_theme` = `theme`.`id_theme`");
         if (!$query->execute()) throw new Exception("Erreur lors de connection à la base de données, veuillez réessayer plus tard");
 
         $data = $query->fetchAll(PDO::FETCH_ASSOC);
-        $capsuleList = [];
-        foreach ($data as $row) {
-            $capsuleList[] = $this->create_from_data($row);
+        if ($data) {
+            return $data;
+        } else {
+            throw new Exception("Aucunes capsules trouvées");
         }
-        return $capsuleList;
     }
 
     private function create_from_data(array $data): Capsule {
@@ -102,35 +98,33 @@ class Capsule extends Database {
         return $capsule;
     }
 
-    public function create(): bool {
-        $query = $this->db->prepare("INSERT INTO capsule (id_theme, titre, message, auteur, date_creation, date_ouverture, destinataire) VALUES (:id_theme, :titre, :message, :auteur, :date_creation, :date_ouverture, :destinataire)");
+    public function create() {
+        $query = $this->db->prepare("INSERT INTO capsule (id_theme, titre, message, auteur, date_ouverture, destinataire) VALUES (:id_theme, :titre, :message, :auteur, :date_ouverture, :destinataire)");
         $query->bindValue(':id_theme', $this->id_theme, PDO::PARAM_INT);
         $query->bindValue(':titre', $this->titre, PDO::PARAM_STR);
         $query->bindValue(':message', $this->message, PDO::PARAM_STR);
         $query->bindValue(':auteur', $this->auteur, PDO::PARAM_STR);
-        $query->bindValue(':date_creation', $this->date_creation, PDO::PARAM_STR);
         $query->bindValue(':date_ouverture', $this->date_ouverture, PDO::PARAM_STR);
         $query->bindValue(':destinataire', $this->destinataire, PDO::PARAM_STR);
 
         if (!$query->execute()) throw new Exception("Erreur lors de l'insertion de la capsule dans la base de données");
     }
 
-    public function update(): bool {
-        $query = $this->db->prepare("UPDATE capsule SET id_theme = :id_theme, titre = :titre, message = :message, auteur = :auteur, date_creation = :date_creation, date_ouverture = :date_ouverture, destinataire = :destinataire WHERE id = :id");
+    public function update() {
+        $query = $this->db->prepare("UPDATE capsule SET id_theme = :id_theme, titre = :titre, message = :message, auteur = :auteur, date_ouverture = :date_ouverture, destinataire = :destinataire WHERE id_capsule = :id");
         $query->bindValue(':id', $this->id, PDO::PARAM_INT);
         $query->bindValue(':id_theme', $this->id_theme, PDO::PARAM_INT);
         $query->bindValue(':titre', $this->titre, PDO::PARAM_STR);
         $query->bindValue(':message', $this->message, PDO::PARAM_STR);
         $query->bindValue(':auteur', $this->auteur, PDO::PARAM_STR);
-        $query->bindValue(':date_creation', $this->date_creation, PDO::PARAM_STR);
         $query->bindValue(':date_ouverture', $this->date_ouverture, PDO::PARAM_STR);
         $query->bindValue(':destinataire', $this->destinataire, PDO::PARAM_STR);
 
         if (!$query->execute()) throw new Exception("Erreur lors de la mise à jour de la capsule dans la base de données");
     }
 
-    public function delete(): bool {
-        $query = $this->db->prepare("DELETE FROM capsule WHERE id = :id");
+    public function delete() {
+        $query = $this->db->prepare("DELETE FROM capsule WHERE id_capsule = :id");
         $query->bindValue(':id', $this->id, PDO::PARAM_INT);
 
         if (!$query->execute()) throw new Exception("Erreur lors de la suppression de la capsule dans la base de données");

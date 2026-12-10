@@ -1,3 +1,14 @@
+@use "../abstracts/variables" as *;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&family=Plus+Jakarta+Sans:wght@200..800&family=Space+Grotesk:wght@300..700&display=swap');
+
 body {
+    background-color: black;
     background: url("../img/fond.png") repeat;
+    color: $text-primary;
+    font-family: $font-main;
+}
+
+h1,h2,h3 {
+    font-family: $font-important;
 }

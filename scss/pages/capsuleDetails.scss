@@ -1,0 +1,46 @@
+@use "../abstracts" as *;
+
+main {
+    width: 95vw;
+    margin: auto;
+}
+
+.capsule-card {
+
+    margin-top: 1rem;
+
+    &__intro {
+        text-align: center;
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+    }
+
+    &__title {
+        text-align: center;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    &__theme {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+
+
+    &__infos {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+    }
+
+    &__content {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+    }
+}
+
+
+.button {
+    @include button();
+    margin: 1rem auto;
+    display: block;
+}

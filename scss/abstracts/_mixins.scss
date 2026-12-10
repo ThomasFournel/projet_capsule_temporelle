@@ -1,3 +1,5 @@
+@use "./variables" as *;
+
 @mixin media-TV {
     @media (min-width : 1221px) {
         @content
@@ -21,3 +23,21 @@
         @content
     }
 };
+
+@mixin button($size : 1) {
+    display: block;
+    color: $text-primary;
+    text-decoration: none;
+    font-size: 1.2rem * $size;
+    margin-bottom: 0.3rem;
+    width: fit-content;
+
+    padding: 0.5rem 1rem;
+    border-radius: 0.6rem;
+    background-color: $bg-button;
+
+    &:hover {
+        color: $text-hover;
+        background-color: $bg-button-hover;
+    }
+}
