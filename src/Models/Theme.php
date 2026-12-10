@@ -39,7 +39,7 @@ class Theme extends Database {
     }
 
     public function getAll(): array {
-        $query = $this->db->prepare("SELECT * FROM theme");
+        $query = $this->db->prepare("SELECT * FROM theme WHERE 1");
         if (!$query->execute()) throw new Exception("Erreur lors de la récupération des thèmes");
 
         return $query->fetchAll(PDO::FETCH_ASSOC);

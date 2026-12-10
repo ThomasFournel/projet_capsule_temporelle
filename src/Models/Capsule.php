@@ -21,8 +21,8 @@ class Capsule extends Database {
     public function getTitre(): string {return $this->titre;}
     public function getMessage(): string {return $this->message;}
     public function getAuteur(): string {return $this->auteur;}
-    public function getDateCreation(): \Datetime {return stringToDateTime($this->date_creation, 'Y-m-d H:i:s');}
-    public function getDateOuverture(): \Datetime {return stringToDateTime($this->date_ouverture, 'Y-m-d');}
+    public function getDateCreation(): string {return $this->date_creation;}
+    public function getDateOuverture(): string {return $this->date_ouverture;}
     public function getDestinataire(): string {return $this->destinataire;}
 
     public function setThemeId(int $id_theme): void {
@@ -74,7 +74,7 @@ class Capsule extends Database {
     }
 
     public function getAll(): array {
-        $query = $this->db->prepare("SELECT `capsule`.*, `theme`.`nom_theme` FROM `capsule` LEFT JOIN `theme` ON `capsule`.`id_theme` = `theme`.`id_theme`");
+        $query = $this->db->prepare("SELECT `capsule`.*, `theme`.`nom_theme` FROM `capsule` LEFT JOIN `theme` ON `capsule`.`id_theme` = `theme`.`id_theme` WHERE 1");
         if (!$query->execute()) throw new Exception("Erreur lors de connection à la base de données, veuillez réessayer plus tard");
 
         $data = $query->fetchAll(PDO::FETCH_ASSOC);
@@ -83,19 +83,6 @@ class Capsule extends Database {
         } else {
             throw new Exception("Aucunes capsules trouvées");
         }
-    }
-
-    private function create_from_data(array $data): Capsule {
-        $capsule = new Capsule();
-        $capsule->id = (int)$data['id_capsule'];
-        $capsule->id_theme = (int)$data['id_theme'];
-        $capsule->titre = (string)$data['titre'];
-        $capsule->message = (string)$data['message'];
-        $capsule->auteur = (string)$data['auteur'];
-        $capsule->date_creation = (string)$data['date_creation'];
-        $capsule->date_ouverture = (string)$data['date_ouverture'];
-        $capsule->destinataire = (string)$data['destinataire'];
-        return $capsule;
     }
 
     public function create() {
